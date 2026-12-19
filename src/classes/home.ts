@@ -20,7 +20,6 @@ if (!usuario) {
 
     if (!usuario) {
     alert("Usuário não encontrado.")
-
     localStorage.removeItem("usuarioLogado") 
 
     window.location.href = "telaDeLogin.html"
