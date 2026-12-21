@@ -1,0 +1,17 @@
+{
+  "mensagens": [
+    "Controle seus horários de medicamentos",
+    "Acompanhe o estoque disponível",
+    "Consulte seu histórico de utilização"
+  ],
+  "alertas": [
+    {
+      "titulo": "Estoque baixo",
+      "descricao": "Verifique os medicamentos com pouca quantidade."
+    },
+    {
+      "titulo": "Validade próxima",
+      "descricao": "Confira os medicamentos que estão perto do vencimento."
+    }
+  ]
+}

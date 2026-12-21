@@ -1,0 +1,879 @@
+
+/* =====================================================
+   CONTROLMED — IDENTIDADE VISUAL GLOBAL
+   ===================================================== */
+
+:root {
+    --roxo: #321078;
+    --roxo-escuro: #25085f;
+    --roxo-medio: #5425b8;
+    --roxo-claro: #eee8fb;
+
+    --fundo: #f5f3fa;
+    --branco: #ffffff;
+
+    --texto: #19152b;
+    --texto-secundario: #89849a;
+
+    --verde: #48ad82;
+    --azul: #527de0;
+    --laranja: #e28b45;
+    --vermelho: #df626d;
+
+    --borda: #eeeaf4;
+
+    --raio: 22px;
+    --sombra: 0 8px 30px rgba(39, 18, 83, 0.05);
+    --transicao: all 0.25s ease;
+}
+
+/* =====================================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        to bottom,
+        #351078 0%,
+        #5425a0 18%,
+        #a18acb 42%,
+        #e7e0f1 70%,
+        #f7f5fa 100%
+    );
+
+    background-attachment: fixed;
+    color: var(--texto);
+    padding: 24px;
+    line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--roxo-medio);
+    text-decoration: none;
+    transition: var(--transicao);
+}
+
+a:hover {
+    color: var(--roxo);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =====================================================
+   2. ESTRUTURA PADRÃO DAS PÁGINAS
+   ===================================================== */
+
+.home-container,
+.container,
+.login-container,
+.forgot-container,
+.pagina-container {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.home-container,
+.pagina-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.container,
+.login-container,
+.forgot-container {
+    background: var(--branco);
+    padding: 40px;
+    border-radius: var(--raio);
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+}
+
+.login-container,
+.forgot-container {
+    max-width: 480px;
+    margin: 5vh auto;
+}
+
+.container {
+    max-width: 850px;
+}
+
+/* =====================================================
+   3. CABEÇALHOS
+   ===================================================== */
+
+.topo,
+.login-topo,
+.forgot-topo {
+    margin-bottom: 30px;
+}
+
+.topo h1,
+.login-topo h2,
+.forgot-topo h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--texto);
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+}
+
+.topo p,
+.login-topo p,
+.forgot-topo p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+/* Cabeçalho das páginas internas */
+
+.topbar {
+    width: 100%;
+    min-height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff;
+    padding: 30px 45px;
+    border-radius: 28px;
+    border: none;
+
+    box-shadow: 0 12px 35px rgba(25, 10, 60, 0.10);
+}
+
+.topbar-info h1 {
+    color: #321078;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.topbar-info p {
+    color: #777287;
+    font-size: 16px;
+}
+
+.perfil-btn {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--branco);
+    border: 2px solid var(--roxo-medio);
+    border-radius: 50%;
+    transition: var(--transicao);
+}
+
+.perfil-btn:hover {
+    background: var(--roxo-claro);
+    transform: scale(1.05);
+}
+
+/* =====================================================
+   4. FORMULÁRIOS
+   ===================================================== */
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.campo label {
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+
+    color: var(--texto);
+    background: #fbfaff;
+
+    border: 1px solid #e5e0ed;
+    border-radius: 12px;
+    outline: none;
+
+    transition: var(--transicao);
+}
+
+.campo textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--roxo-medio);
+    background: var(--branco);
+    box-shadow: 0 0 0 4px rgba(84, 37, 184, 0.10);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #aaa5b5;
+}
+
+.input-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 15px;
+    color: var(--texto-secundario);
+    pointer-events: none;
+}
+
+.input-icon input,
+.input-icon select {
+    padding-left: 45px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+/* =====================================================
+   5. BOTÕES
+   ===================================================== */
+
+button,
+.btn-login,
+.btn-recuperar {
+    min-height: 48px;
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--roxo);
+    color: var(--branco);
+
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    transition: var(--transicao);
+}
+
+.formulario > button,
+.formulario > .btn-login,
+.formulario > .btn-recuperar {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 350px;
+}
+
+button:hover,
+.btn-login:hover,
+.btn-recuperar:hover {
+    background: var(--roxo-medio);
+    color: var(--branco);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(50, 16, 120, 0.20);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.btn-secundario {
+    background: var(--roxo-claro);
+    color: var(--roxo);
+}
+
+.btn-secundario:hover {
+    background: #ded1f5;
+    color: var(--roxo-escuro);
+}
+
+.btn-perigo {
+    background: #fff0f0;
+    color: #c43c4c;
+}
+
+.btn-perigo:hover {
+    background: #c43c4c;
+    color: white;
+}
+
+/* =====================================================
+   6. LINKS E OPÇÕES DE LOGIN
+   ===================================================== */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.remember input {
+    accent-color: var(--roxo);
+}
+
+.cadastro-link,
+.voltar-login {
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* =====================================================
+   7. HOME — ORGANIZAÇÃO PRINCIPAL
+   ===================================================== */
+
+.home-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* =====================================================
+   8. CARDS DA HOME
+   ===================================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* CARTÕES BRANCOS */
+
+.card {
+    min-height: 23px;
+    padding: 28px;
+
+    background: #ffffff;
+    color: #19152b;
+
+    border: none;
+    border-radius: 27px;
+    box-shadow: 0 10px 30px rgba(25, 10, 60, 0.06);
+
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(25, 10, 60, 0.12);
+}
+
+.card h2 {
+    color: #19152b;
+    font-size: 21px;
+}
+
+.card p {
+    color: #777287;
+    font-size: 14px;
+}
+
+/* ÍCONES DOS CARTÕES */
+
+.card.roxo {
+    --card-color: #7650d5;
+    --card-bg: #f1ebfc;
+    background: #ffffff;
+    color: #19152b;
+    border: none;
+}
+
+.card.roxo h2,
+.card.roxo p {
+    color: inherit;
+}
+
+.card.azul {
+    --card-color: #527de0;
+    --card-bg: #edf2ff;
+}
+
+.card.laranja {
+    --card-color: #dc853f;
+    --card-bg: #fff3e9;
+}
+
+.card.verde {
+    --card-color: #48ad82;
+    --card-bg: #eaf7f0;
+}
+
+
+/* Ícones */
+.card-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 28px;
+    border-radius: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--card-bg);
+    color: var(--card-color);
+    font-size: 23px;
+}
+
+.card h2 {
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 6px;
+    color: var(--texto);
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+/* =====================================================
+   9. PAINÉIS E ATIVIDADES
+   ===================================================== */
+
+.home-atividades {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+}
+
+.atividade h2 {
+    color: #000000;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.atividade-box {
+    background: #ffffff;
+    border: none;
+    border-radius: 26px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(25, 10, 60, 0.06);
+}
+
+
+.atividade-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 18px;
+}
+
+.atividade-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 20px;
+    bottom: -2px;
+    width: 2px;
+    background: #eeeaf4;
+}
+
+.atividade-status {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border-radius: 50%;
+    background: var(--roxo-medio);
+    border: 3px solid var(--branco);
+    box-shadow: 0 0 0 3px #eee8fb;
+    position: relative;
+    z-index: 1;
+}
+
+.atividade-item.recente .atividade-status {
+    background: var(--verde);
+    box-shadow: 0 0 0 3px #e2f4eb;
+}
+
+.atividade-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.atividade-detalhes p {
+    font-size: 14px;
+    font-weight: 650;
+    color: #353047;
+    overflow-wrap: anywhere;
+}
+
+.atividade-detalhes span {
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+/* =====================================================
+   10. ELEMENTOS REUTILIZÁVEIS
+   ===================================================== */
+
+/* Painéis genéricos */
+
+.painel,
+.secao,
+.conteudo-box {
+    background: var(--branco);
+    padding: 28px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.pagina-titulo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--roxo);
+    margin-bottom: 8px;
+}
+
+.pagina-descricao {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Tabelas */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+    font-size: 14px;
+}
+
+th {
+    color: var(--roxo);
+    background: #f8f5fd;
+    font-weight: 750;
+}
+
+td {
+    color: #514c60;
+}
+
+/* Indicadores de situação */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.sucesso {
+    color: #25865c;
+    background: #e6f6ed;
+}
+
+.status.alerta {
+    color: #bd742c;
+    background: #fff1df;
+}
+
+.status.erro {
+    color: #c43c4c;
+    background: #ffeded;
+}
+
+/* =====================================================
+   11. PERFIL E INFORMAÇÕES
+   ===================================================== */
+
+.perfil-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.perfil-campo {
+    padding: 16px;
+    background: #faf9fd;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+.perfil-campo label {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.perfil-campo p {
+    color: var(--texto);
+    font-weight: 650;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   12. RESPONSIVIDADE — TABLETS
+   ===================================================== */
+
+@media (max-width: 1050px) {
+    .home-content {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-atividades {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+/* =====================================================
+   13. RESPONSIVIDADE — CELULARES
+   ===================================================== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .home-container,
+    .pagina-container {
+        gap: 18px;
+    }
+
+    .container,
+    .login-container,
+    .forgot-container {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .topbar {
+        min-height: 95px;
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .topbar-info h1 {
+        font-size: 22px;
+    }
+
+    .topbar-info p {
+        font-size: 12px;
+    }
+
+    .perfil-btn {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        min-height: 1px;
+        padding: 8px 14px;
+        border-radius: 18px;
+    }
+
+    .card-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+        margin-bottom: 18px;
+        border-radius: 14px;
+    }
+
+    .card h2 {
+        font-size: 15px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+
+    .atividade h2 {
+        font-size: 19px;
+    }
+
+    .atividade-box {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .atividade-detalhes p {
+        font-size: 13px;
+    }
+
+    .formulario {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .formulario > * {
+        grid-column: 1 / -1;
+    }
+
+    .topo h1,
+    .login-topo h2,
+    .forgot-topo h1 {
+        font-size: 24px;
+    }
+
+    .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .perfil-info {
+        grid-template-columns: 1fr;
+    }
+
+    .painel,
+    .secao,
+    .conteudo-box {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .pagina-titulo {
+        font-size: 23px;
+    }
+
+    button,
+    .btn-login,
+    .btn-recuperar {
+        max-width: 100%;
+    }
+}
+
+/* =====================================================
+   14. CELULARES MUITO PEQUENOS
+   ===================================================== */
+
+@media (max-width: 360px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 150px;
+    }
+
+    .topbar-info h1 {
+        font-size: 19px;
+    }
+}
+
+/* =====================================================
+   15. ACESSIBILIDADE
+   ===================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(84, 37, 184, 0.35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
