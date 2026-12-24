@@ -68,29 +68,29 @@ export function HomePage() {
                         <p>Gerencie as prescrições</p>
                     </Link>
 
-                    <div className="card azul">
+                    <Link to="/estoques" className="card azul">
                         <div className="card-icon">
                             <i className="fa-solid fa-boxes-stacked"></i>
                         </div>
                         <h2>Estoque</h2>
                         <p>Controle de entradas e saídas</p>
-                    </div>
+                    </Link>
 
-                    <div className="card laranja">
+                    <Link to="/horarios" className="card laranja">
                         <div className="card-icon">
                             <i className="fa-regular fa-calendar-check"></i>
                         </div>
                         <h2>Horários</h2>
                         <p>Organize os agendamentos</p>
-                    </div>
+                    </Link>
 
-                    <div className="card verde">
+                    <Link to="/pacientes" className="card verde">
                         <div className="card-icon">
                             <i className="fa-solid fa-hospital-user"></i>
                         </div>
                         <h2>Pacientes</h2>
                         <p>Histórico e dados cadastrais</p>
-                    </div>
+                    </Link>
                 </section>
 
                 <section className="atividade">
